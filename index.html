@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Vice City Coffee Run – Don Juan Edition</title>
+  <title>Vice City Coffee Run – Don Juan Edition V2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,400;0,600;0,800;1,700&family=Pacifico&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
       --vice-gold: #ffd166;
       --vice-cyan: #00f5d4;
       --vice-dark: #0d0614;
-      --hud-bg: rgba(13, 6, 20, 0.86);
+      --hud-bg: rgba(13, 6, 20, 0.88);
     }
 
     * {
@@ -34,7 +35,6 @@
       user-select: none;
     }
 
-    /* Haupt-Container */
     #game-container {
       position: relative;
       width: 100%;
@@ -45,7 +45,6 @@
       overflow: hidden;
     }
 
-    /* Hintergrund-Video */
     #bg-video {
       position: absolute;
       top: 0;
@@ -54,18 +53,16 @@
       height: 100%;
       object-fit: cover;
       z-index: 1;
-      transition: opacity 0.6s ease;
     }
 
-    /* Vignette & Vice City Farb-Overlay */
     .vice-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(13, 6, 20, 0.55) 0%,
+        rgba(13, 6, 20, 0.6) 0%,
         rgba(255, 42, 133, 0.08) 45%,
-        rgba(13, 6, 20, 0.9) 100%
+        rgba(13, 6, 20, 0.92) 100%
       );
       z-index: 2;
       pointer-events: none;
@@ -78,13 +75,14 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 16px 18px;
+      padding: 14px 16px;
+      gap: 10px;
     }
 
     .location-badge {
-      background: rgba(13, 6, 20, 0.78);
+      background: rgba(13, 6, 20, 0.8);
       border-left: 4px solid var(--vice-pink);
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 0 8px 8px 0;
       backdrop-filter: blur(8px);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
@@ -92,7 +90,7 @@
 
     .location-title {
       font-family: 'Anton', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       letter-spacing: 1px;
       text-transform: uppercase;
       background: linear-gradient(90deg, var(--vice-gold), var(--vice-orange), var(--vice-pink));
@@ -101,33 +99,83 @@
     }
 
     .location-sub {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: #e0d6eb;
-      letter-spacing: 0.5px;
+    }
+
+    .top-right-hud {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
     }
 
     .audio-btn {
-      background: rgba(13, 6, 20, 0.8);
-      border: 1px solid rgba(255, 209, 102, 0.4);
+      background: rgba(13, 6, 20, 0.82);
+      border: 1px solid rgba(255, 209, 102, 0.45);
       color: var(--vice-gold);
-      padding: 8px 12px;
+      padding: 6px 12px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
-    /* Start Screen Overlay */
+    /* GTA Wanted / Koffein-Sterne */
+    .wanted-box {
+      background: rgba(13, 6, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 4px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      backdrop-filter: blur(6px);
+    }
+
+    .wanted-label {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--vice-cyan);
+      margin-bottom: 1px;
+    }
+
+    .wanted-stars {
+      display: flex;
+      gap: 3px;
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .star {
+      color: rgba(255, 255, 255, 0.2);
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .star.active {
+      color: var(--vice-gold);
+      text-shadow: 0 0 10px rgba(255, 209, 102, 0.9);
+    }
+
+    .wanted-stars.flash .star.active {
+      animation: wantedBlink 0.45s ease-in-out 3;
+    }
+
+    @keyframes wantedBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(1.2); }
+    }
+
+    /* Start Screen */
     #start-screen {
       position: absolute;
       inset: 0;
       z-index: 30;
-      background: radial-gradient(circle at center, rgba(43, 12, 56, 0.88), rgba(13, 6, 20, 0.97));
+      background: radial-gradient(circle at center, rgba(43, 12, 56, 0.9), rgba(13, 6, 20, 0.98));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -160,10 +208,10 @@
 
     .start-desc {
       max-width: 340px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #dcd0e8;
       line-height: 1.5;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     /* Buttons */
@@ -171,30 +219,37 @@
       background: linear-gradient(135deg, var(--vice-pink), var(--vice-orange));
       color: #fff;
       border: none;
-      padding: 14px 28px;
+      padding: 13px 24px;
       font-family: 'Anton', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       border-radius: 8px;
       cursor: pointer;
       box-shadow: 0 6px 25px rgba(255, 42, 133, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.12s ease;
     }
 
     .vice-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .vice-btn.secondary {
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.25);
       box-shadow: none;
+      font-size: 0.95rem;
+      padding: 11px 18px;
+    }
+
+    .vice-btn.whatsapp {
+      background: linear-gradient(135deg, #1ebe5d, #128c7e);
+      box-shadow: 0 6px 20px rgba(30, 190, 93, 0.4);
       font-size: 1rem;
       padding: 11px 20px;
     }
 
-    /* Hotspots für Szene 2 (Plantage) */
+    /* Hotspots Szene 2 */
     #hotspots-layer {
       position: absolute;
       inset: 0;
@@ -227,16 +282,15 @@
 
     .hotspot-label {
       margin-top: 6px;
-      background: rgba(13, 6, 20, 0.88);
+      background: rgba(13, 6, 20, 0.9);
       border: 1px solid var(--vice-gold);
       color: #fff;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
       white-space: nowrap;
-      letter-spacing: 0.5px;
     }
 
     @keyframes pulse {
@@ -245,74 +299,74 @@
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 209, 102, 0); }
     }
 
-    /* Kaffee Detail-Karte (Modal in Szene 2) */
+    /* Kaffee Detail-Modal mit Extras */
     #coffee-modal {
       position: absolute;
       inset: 0;
       z-index: 20;
-      background: rgba(13, 6, 20, 0.82);
+      background: rgba(13, 6, 20, 0.85);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
+      overflow-y: auto;
     }
 
     .modal-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       background: linear-gradient(160deg, #1d0c2e 0%, #11071c 100%);
       border: 2px solid var(--vice-pink);
       border-radius: 14px;
-      padding: 22px;
+      padding: 18px 20px;
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
     }
 
     .modal-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--vice-cyan);
       letter-spacing: 1px;
-      margin-bottom: 4px;
     }
 
     .modal-title {
       font-family: 'Anton', sans-serif;
-      font-size: 1.9rem;
-      letter-spacing: 1px;
+      font-size: 1.7rem;
+      letter-spacing: 0.8px;
       color: var(--vice-gold);
-      margin-bottom: 10px;
+      margin: 2px 0 8px;
     }
 
     .modal-desc {
-      font-size: 0.92rem;
-      line-height: 1.5;
+      font-size: 0.86rem;
+      line-height: 1.45;
       color: #e6dcf0;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .stats-grid {
       background: rgba(0, 0, 0, 0.35);
       border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 18px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .stat-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
     }
 
     .stat-bar {
       width: 55%;
-      height: 8px;
+      height: 7px;
       background: rgba(255, 255, 255, 0.15);
       border-radius: 4px;
       overflow: hidden;
@@ -323,21 +377,145 @@
       background: linear-gradient(90deg, var(--vice-orange), var(--vice-gold));
     }
 
+    /* Extras Chips */
+    .extras-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--vice-gold);
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .extra-chip {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #ddd;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .extra-chip.selected {
+      background: rgba(0, 245, 212, 0.16);
+      border-color: var(--vice-cyan);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
+    }
+
     .modal-actions {
       display: flex;
       gap: 10px;
       justify-content: space-between;
     }
 
-    /* Bottom GTA Untertitel & Dialog-Box */
+    /* Barista Minispiel (Szene 3) */
+    #minigame-panel {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 15;
+      width: 90%;
+      max-width: 380px;
+      background: rgba(13, 6, 20, 0.88);
+      border: 2px solid var(--vice-gold);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      display: none;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
+    }
+
+    .mg-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.45rem;
+      color: var(--vice-gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .mg-sub {
+      font-size: 0.8rem;
+      color: #dcd0e8;
+      margin: 4px 0 14px;
+    }
+
+    .gauge-track {
+      position: relative;
+      width: 100%;
+      height: 30px;
+      background: linear-gradient(90deg, #4b1224 0%, #80203a 25%, #1d352e 42%, #00f5d4 50%, #1d352e 58%, #80203a 75%, #4b1224 100%);
+      border-radius: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .gauge-sweetspot {
+      position: absolute;
+      left: 41%;
+      width: 18%;
+      top: 0;
+      bottom: 0;
+      border-left: 2px dashed #fff;
+      border-right: 2px dashed #fff;
+      background: rgba(255, 209, 102, 0.32);
+    }
+
+    .gauge-needle {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 8px;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 0 12px #fff, 0 0 20px var(--vice-gold);
+      left: 0%;
+      transform: translateX(-50%);
+    }
+
+    .gauge-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #bbb;
+      margin-bottom: 14px;
+    }
+
+    .mg-feedback {
+      min-height: 22px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--vice-cyan);
+    }
+
+    /* Bottom Dialog HUD */
     .bottom-hud {
       position: relative;
       z-index: 10;
-      padding: 18px;
+      padding: 14px 16px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .subtitle-box {
@@ -347,58 +525,39 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-bottom: 3px solid var(--vice-gold);
       border-radius: 10px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       backdrop-filter: blur(8px);
       text-align: center;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
     }
 
     .speaker-name {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 1.2px;
       color: var(--vice-gold);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .subtitle-text {
-      font-size: 1rem;
-      line-height: 1.45;
+      font-size: 0.95rem;
+      line-height: 1.4;
       font-weight: 600;
       color: #fff;
     }
 
-    /* Fortschrittsbalken für Szene 3 */
-    .brew-progress-wrap {
-      width: 100%;
-      max-width: 340px;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .brew-bar-bg {
-      width: 100%;
-      height: 10px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid var(--vice-gold);
-    }
-
-    .brew-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--vice-pink), var(--vice-gold));
-      transition: width 0.2s linear;
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
 
     /* Mission Passed Overlay (Szene 4) */
     #mission-passed {
       position: absolute;
-      top: 18%;
+      top: 16%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 15;
@@ -416,7 +575,7 @@
 
     .passed-title {
       font-family: 'Anton', sans-serif;
-      font-size: 3.1rem;
+      font-size: 2.9rem;
       line-height: 1;
       text-transform: uppercase;
       letter-spacing: 2px;
@@ -426,51 +585,59 @@
 
     .passed-sub {
       font-family: 'Pacifico', cursive;
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       color: var(--vice-cyan);
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
       margin-top: 2px;
     }
 
     .order-receipt {
-      margin-top: 14px;
-      background: rgba(13, 6, 20, 0.88);
+      margin-top: 12px;
+      background: rgba(13, 6, 20, 0.9);
       border: 1px solid var(--vice-cyan);
       border-radius: 10px;
       padding: 12px 16px;
       display: inline-block;
       backdrop-filter: blur(6px);
+      width: 100%;
+      max-width: 340px;
     }
 
     .order-receipt span {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       color: #bbb;
+      letter-spacing: 0.6px;
     }
 
     .order-receipt strong {
-      font-size: 1.1rem;
+      display: block;
+      font-size: 1.05rem;
       color: #fff;
+      margin: 2px 0 4px;
+    }
+
+    .receipt-meta {
+      font-size: 0.78rem;
+      color: var(--vice-gold);
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
 
   <div id="game-container">
-    <!-- Hintergrund-Video für alle 4 Szenen -->
     <video id="bg-video" playsinline webkit-playsinline></video>
     <div class="vice-overlay"></div>
-
-    <!-- Hintergrundmusik (Lyria 3 Track) -->
     <audio id="bg-music" src="assets/soundtrack.mp3" loop></audio>
 
-    <!-- Startbildschirm (nötig, damit Browser Video & Ton mit Sound erlauben) -->
+    <!-- Startbildschirm -->
     <div id="start-screen">
       <div class="gta-logo-sub">Pura Vida Edition</div>
       <div class="gta-logo-main">COSTA RICA<br>COFFEE RUN</div>
       <p class="start-desc">
-        Eine interaktive Kaffeereise von Münster direkt nach La Fortuna. Ton an &amp; los geht's!
+        Eine interaktive Kaffeereise von Münster direkt nach La Fortuna – inklusive 9-Bar-Barista-Challenge. Ton an &amp; los geht's!
       </p>
       <button class="vice-btn" onclick="startGame()">Mission starten ▶</button>
     </div>
@@ -481,111 +648,149 @@
         <div class="location-title" id="hud-location">Münster • Wohnzimmer</div>
         <div class="location-sub" id="hud-mission">Akt 1: Das Verlangen</div>
       </div>
-      <button class="audio-btn" id="music-toggle" onclick="toggleMusic()">🎵 Musik: AN</button>
+
+      <div class="top-right-hud">
+        <button class="audio-btn" id="music-toggle" onclick="toggleMusic()">🎵 Musik: AN</button>
+        <div class="wanted-box">
+          <div class="wanted-label">Koffein-Level</div>
+          <div class="wanted-stars" id="wanted-stars">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- Interaktive Hotspots für Szene 2 (Don Juan Plantage) -->
+    <!-- Hotspots Szene 2 -->
     <div id="hotspots-layer">
-      <!-- Spot 1: Links -->
       <div class="hotspot" style="top: 46%; left: 22%;" onclick="openCoffeeModal(0)">
         <div class="hotspot-ring">⚡</div>
         <div class="hotspot-label">The Arenal Kick</div>
       </div>
-      <!-- Spot 2: Mitte -->
       <div class="hotspot" style="top: 38%; left: 53%;" onclick="openCoffeeModal(1)">
         <div class="hotspot-ring">☕</div>
         <div class="hotspot-label">Pura Vida Velvet</div>
       </div>
-      <!-- Spot 3: Rechts -->
       <div class="hotspot" style="top: 52%; left: 79%;" onclick="openCoffeeModal(2)">
         <div class="hotspot-ring">🌴</div>
         <div class="hotspot-label">Vice Sunset Chill</div>
       </div>
     </div>
 
-    <!-- Detail-Karte für ausgewählte Kaffeesorte -->
+    <!-- Detail-Karte mit Extras -->
     <div id="coffee-modal">
       <div class="modal-card">
-        <div class="modal-tag" id="m-tag">Don Juan Reserve • La Fortuna</div>
+        <div class="modal-tag" id="m-tag">Don Juan Reserve</div>
         <div class="modal-title" id="m-title">Pura Vida Velvet</div>
         <p class="modal-desc" id="m-desc"></p>
         <div class="stats-grid">
           <div class="stat-row">
             <span>Koffein-Kick</span>
-            <div class="stat-bar"><div class="stat-fill" id="stat-caffeine" style="width: 70%;"></div></div>
+            <div class="stat-bar"><div class="stat-fill" id="stat-caffeine"></div></div>
           </div>
           <div class="stat-row">
             <span>Cremigkeit</span>
-            <div class="stat-bar"><div class="stat-fill" id="stat-cream" style="width: 95%;"></div></div>
+            <div class="stat-bar"><div class="stat-fill" id="stat-cream"></div></div>
           </div>
           <div class="stat-row">
             <span>Urlaubs-Vibe</span>
-            <div class="stat-bar"><div class="stat-fill" id="stat-vibe" style="width: 100%;"></div></div>
+            <div class="stat-bar"><div class="stat-fill" id="stat-vibe"></div></div>
           </div>
         </div>
+
+        <div class="extras-title">Extras hinzufügen (Optional):</div>
+        <div class="extras-grid" id="extras-grid">
+          <button type="button" class="extra-chip" data-extra="Hafermilch-Schaum" onclick="toggleExtra(this)">🥛 Hafermilch</button>
+          <button type="button" class="extra-chip" data-extra="Extra Shot" data-boost="1" onclick="toggleExtra(this)">⚡ Extra Shot</button>
+          <button type="button" class="extra-chip" data-extra="Prise Zimt & Kakao" onclick="toggleExtra(this)">✨ Zimt / Kakao</button>
+          <button type="button" class="extra-chip" data-extra="Auf Eis (Iced)" onclick="toggleExtra(this)">🧊 On the Rocks</button>
+        </div>
+
         <div class="modal-actions">
           <button class="vice-btn secondary" onclick="closeCoffeeModal()">← Zurück</button>
-          <button class="vice-btn" onclick="selectCoffee()">Auswählen ✓</button>
+          <button class="vice-btn" onclick="selectCoffee()">Zubereiten ✓</button>
         </div>
       </div>
     </div>
 
-    <!-- Mission Passed Banner (Szene 4) -->
+    <!-- Barista Timing Minispiel (Szene 3) -->
+    <div id="minigame-panel">
+      <div class="mg-title">9-Bar Extraktion!</div>
+      <div class="mg-sub">Tippe genau im goldenen Sweetspot, um die perfekte Crema zu ziehen.</div>
+      <div class="gauge-track">
+        <div class="gauge-sweetspot"></div>
+        <div class="gauge-needle" id="mg-needle"></div>
+      </div>
+      <div class="gauge-labels">
+        <span>Zu dünn</span>
+        <span style="color: var(--vice-gold);">★ 9 BAR ★</span>
+        <span>Verbrannt</span>
+      </div>
+      <div class="mg-feedback" id="mg-feedback">Bereit zum Bezug...</div>
+      <button class="vice-btn" id="mg-btn" onclick="handleMinigameTap()">⚡ BEZUG STOPPEN!</button>
+    </div>
+
+    <!-- Mission Passed Overlay (Szene 4) -->
     <div id="mission-passed">
       <div class="passed-title">MISSION PASSED!</div>
       <div class="passed-sub">+100% Pura Vida</div>
       <div class="order-receipt">
         <span>Deine Bestellung für Barista Jens:</span>
         <strong id="final-coffee-name">Pura Vida Velvet</strong>
+        <div class="receipt-meta" id="final-extras">Ohne Extras</div>
+        <div class="receipt-meta" id="final-rating" style="color: var(--vice-cyan); margin-top: 3px;"></div>
       </div>
     </div>
 
-    <!-- Bottom Dialog & Steuerung -->
+    <!-- Bottom HUD -->
     <div class="bottom-hud">
-      <div class="brew-progress-wrap" id="brew-progress">
-        <div style="font-size: 0.8rem; font-weight: 700; color: var(--vice-gold); text-transform: uppercase;">
-          Zubereitung läuft...
-        </div>
-        <div class="brew-bar-bg">
-          <div class="brew-bar-fill" id="brew-bar-fill"></div>
-        </div>
-      </div>
-
       <div class="subtitle-box" id="subtitle-box">
         <div class="speaker-name" id="speaker-name">Maria</div>
         <div class="subtitle-text" id="subtitle-text">„Hey Jens, ich hätte voll Lust auf einen richtig guten Kaffee oder sowas.“</div>
       </div>
 
-      <button class="vice-btn" id="action-btn" onclick="nextStep()">Antworten →</button>
+      <div class="bottom-actions">
+        <button class="vice-btn whatsapp" id="whatsapp-btn" style="display: none;" onclick="sendWhatsAppOrder()">📲 Order an Jens senden</button>
+        <button class="vice-btn" id="action-btn" onclick="nextStep()">Antworten →</button>
+      </div>
     </div>
   </div>
 
   <script>
-    // Die 3 Kaffeesorten auf der Don Juan Plantage
+    // OPTIONAL: Hier kannst du deine Nummer im Format "491701234567" eintragen,
+    // dann öffnet WhatsApp direkt deinen Chat. Leer lassen = Chat-Auswahl in WhatsApp.
+    const JENS_WHATSAPP_NUMBER = "";
+
     const coffees = [
       {
         name: "The Arenal Kick (Espresso / Americano)",
         tag: "Vulkan-Röstung • 100% Arabica",
-        desc: "Kräftig, schokoladig und mit ordentlich Power – genau richtig, wenn du sofort wach werden willst. Direkt am Fuße des Vulkans Arenal inspiriert.",
+        desc: "Kräftig, schokoladig und mit ordentlich Power – genau richtig, wenn du sofort wach werden willst.",
         caffeine: "95%",
         cream: "40%",
-        vibe: "90%"
+        vibe: "90%",
+        stars: 4
       },
       {
         name: "Pura Vida Velvet (Cappuccino / Flat White)",
         tag: "Don Juan Signature • Unser Favorit",
-        desc: "Samtiger, feinporiger Milchschaum trifft auf nussig-karamellige Espresso-Noten. Schmeckt genau wie ein entspannter Nachmittag auf der Plantage.",
+        desc: "Samtiger, feinporiger Milchschaum trifft auf nussig-karamellige Espresso-Noten wie in La Fortuna.",
         caffeine: "75%",
         cream: "95%",
-        vibe: "100%"
+        vibe: "100%",
+        stars: 3
       },
       {
-        name: "Vice Sunset Chill (Decaf / Iced Latte)",
+        name: "Vice Sunset Chill (Decaf / Mild Latte)",
         tag: "Evening Special • Ohne Herzrasen",
-        desc: "Volles, aromatisches Kaffeearoma ohne Koffein – perfekt zum Entspannen auf der Couch, während die Sonne über Leonida untergeht.",
+        desc: "Volles, aromatisches Kaffeearoma zum Entspannen auf der Couch, während die Sonne über Leonida untergeht.",
         caffeine: "15%",
         cream: "90%",
-        vibe: "100%"
+        vibe: "100%",
+        stars: 1
       }
     ];
 
@@ -593,29 +798,109 @@
     let scene1Step = 0;
     let activeCoffeeIndex = 1;
     let chosenCoffee = coffees[1];
-    let musicPlaying = false;
+    let selectedExtras = [];
+    let baristaRating = "Perfekte 9 Bar";
 
+    // Minispiel-Variablen
+    let mgRunning = false;
+    let mgPos = 0;
+    let mgDir = 1;
+    let mgRafId = null;
+    let mgMisses = 0;
+
+    // Web Audio API (Synthetische GTA-Menü-Sounds)
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration, type = 'sine', vol = 0.12, delay = 0) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playClick() {
+      playTone(620, 0.06, 'triangle', 0.1);
+    }
+
+    function playSelect() {
+      playTone(520, 0.08, 'sine', 0.12, 0);
+      playTone(780, 0.12, 'sine', 0.12, 0.07);
+    }
+
+    function playError() {
+      playTone(190, 0.16, 'sawtooth', 0.1, 0);
+      playTone(145, 0.22, 'sawtooth', 0.1, 0.12);
+    }
+
+    function playSuccess() {
+      playTone(523.25, 0.12, 'triangle', 0.14, 0);
+      playTone(659.25, 0.12, 'triangle', 0.14, 0.09);
+      playTone(1046.5, 0.28, 'triangle', 0.16, 0.18);
+    }
+
+    function playMissionPassed() {
+      // Warmer Vice-City-Synth-Akkord (C-Dur 9 Arpeggio)
+      playTone(261.63, 0.7, 'triangle', 0.14, 0.0);
+      playTone(329.63, 0.7, 'triangle', 0.12, 0.12);
+      playTone(392.00, 0.75, 'triangle', 0.12, 0.24);
+      playTone(493.88, 0.85, 'sine', 0.13, 0.36);
+      playTone(587.33, 1.1, 'sine', 0.14, 0.48);
+    }
+
+    // DOM Elemente
     const videoEl = document.getElementById('bg-video');
     const musicEl = document.getElementById('bg-music');
     const actionBtn = document.getElementById('action-btn');
+    const whatsappBtn = document.getElementById('whatsapp-btn');
     const speakerEl = document.getElementById('speaker-name');
     const subtitleEl = document.getElementById('subtitle-text');
     const locationEl = document.getElementById('hud-location');
     const missionEl = document.getElementById('hud-mission');
 
+    function updateWantedStars(count) {
+      const clamped = Math.max(0, Math.min(5, count));
+      const container = document.getElementById('wanted-stars');
+      const stars = container.querySelectorAll('.star');
+      stars.forEach((s, i) => {
+        s.classList.toggle('active', i < clamped);
+      });
+      container.classList.remove('flash');
+      void container.offsetWidth; // Trigger Reflow für Animation
+      if (clamped > 0) container.classList.add('flash');
+    }
+
     function startGame() {
+      initAudio();
+      playSelect();
       document.getElementById('start-screen').style.display = 'none';
-      musicEl.volume = 0.28;
-      musicEl.play().then(() => {
-        musicPlaying = true;
-      }).catch(() => {
-        musicPlaying = false;
+      musicEl.volume = 0.26;
+      musicEl.play().catch(() => {
         document.getElementById('music-toggle').innerText = "🔇 Musik: AUS";
       });
       loadScene1();
     }
 
     function toggleMusic() {
+      initAudio();
+      playClick();
       const btn = document.getElementById('music-toggle');
       if (musicEl.paused) {
         musicEl.play();
@@ -626,16 +911,19 @@
       }
     }
 
-    // SZENE 1: Wohnzimmer Couch
+    // SZENE 1
     function loadScene1() {
       currentScene = 1;
       scene1Step = 0;
+      updateWantedStars(0);
+      whatsappBtn.style.display = "none";
       locationEl.innerText = "Münster • Wohnzimmer";
       missionEl.innerText = "Akt 1: Das Verlangen";
 
       videoEl.src = "assets/szene1_couch.mp4";
       videoEl.loop = false;
       videoEl.muted = false;
+      videoEl.volume = 1.0;
       videoEl.play();
 
       speakerEl.innerText = "Maria";
@@ -644,7 +932,7 @@
       actionBtn.style.display = "inline-block";
     }
 
-    // SZENE 2: Don Juan Plantage
+    // SZENE 2
     function loadScene2() {
       currentScene = 2;
       locationEl.innerText = "Costa Rica • Don Juan Tour";
@@ -656,81 +944,171 @@
       videoEl.volume = 0.45;
       videoEl.play();
 
-      // Musik etwas lauter für das Auswahl-Flair
-      if (!musicEl.paused) musicEl.volume = 0.38;
+      if (!musicEl.paused) musicEl.volume = 0.36;
 
       document.getElementById('hotspots-layer').style.display = "block";
       speakerEl.innerText = "Tour-Guide Jens";
-      subtitleEl.innerText = "Tippe auf einen der leuchtenden Marker auf der Plantage, um die Röstungen zu checken!";
+      subtitleEl.innerText = "Tippe auf einen der leuchtenden Marker auf der Plantage, um die Röstungen & Extras zu checken!";
       actionBtn.style.display = "none";
     }
 
     function openCoffeeModal(index) {
+      playClick();
       activeCoffeeIndex = index;
       const c = coffees[index];
+
+      // Extras zurücksetzen
+      selectedExtras = [];
+      document.querySelectorAll('.extra-chip').forEach(ch => ch.classList.remove('selected'));
+
       document.getElementById('m-tag').innerText = c.tag;
       document.getElementById('m-title').innerText = c.name;
       document.getElementById('m-desc').innerText = c.desc;
       document.getElementById('stat-caffeine').style.width = c.caffeine;
       document.getElementById('stat-cream').style.width = c.cream;
       document.getElementById('stat-vibe').style.width = c.vibe;
+
+      updateWantedStars(c.stars);
       document.getElementById('coffee-modal').style.display = "flex";
     }
 
+    function toggleExtra(el) {
+      playClick();
+      const extraName = el.dataset.extra;
+      el.classList.toggle('selected');
+
+      if (el.classList.contains('selected')) {
+        selectedExtras.push(extraName);
+      } else {
+        selectedExtras = selectedExtras.filter(e => e !== extraName);
+      }
+
+      // Sterne live anpassen, falls Extra Shot gewählt
+      let stars = coffees[activeCoffeeIndex].stars;
+      if (selectedExtras.includes("Extra Shot")) stars += 1;
+      updateWantedStars(stars);
+    }
+
     function closeCoffeeModal() {
+      playClick();
       document.getElementById('coffee-modal').style.display = "none";
     }
 
     function selectCoffee() {
+      playSelect();
       chosenCoffee = coffees[activeCoffeeIndex];
       closeCoffeeModal();
       document.getElementById('hotspots-layer').style.display = "none";
       loadScene3();
     }
 
-    // SZENE 3: Kaffeemaschine Zubereitung
+    // SZENE 3: Barista-Minispiel
     function loadScene3() {
       currentScene = 3;
+      mgMisses = 0;
       locationEl.innerText = "Home Barista Lab";
-      missionEl.innerText = "Akt 3: Extraktion läuft";
+      missionEl.innerText = "Akt 3: 9-Bar-Challenge";
 
-      // Musik kurz leiser drehen, damit man die Maschine gut hört
-      if (!musicEl.paused) musicEl.volume = 0.12;
+      if (!musicEl.paused) musicEl.volume = 0.14;
 
       videoEl.src = "assets/szene3_maschine.mp4";
       videoEl.loop = true;
       videoEl.muted = false;
-      videoEl.volume = 1.0;
+      videoEl.volume = 0.9;
       videoEl.play();
 
-      speakerEl.innerText = "Barista-Status";
-      subtitleEl.innerText = `Frische Zubereitung: ${chosenCoffee.name} wird gerade gezogen...`;
+      speakerEl.innerText = "Barista-Challenge";
+      subtitleEl.innerText = `Hilf mit bei deinem ${chosenCoffee.name}: Stoppe den Druck genau im goldenen 9-Bar-Bereich!`;
+      actionBtn.style.display = "none";
 
-      const progressWrap = document.getElementById('brew-progress');
-      const progressFill = document.getElementById('brew-bar-fill');
-      progressWrap.style.display = "flex";
-      progressFill.style.width = "0%";
-
-      let progress = 0;
-      const interval = setInterval(() => {
-        progress += 2;
-        progressFill.style.width = progress + "%";
-        if (progress >= 100) {
-          clearInterval(interval);
-          progressWrap.style.display = "none";
-          actionBtn.innerText = "Kaffee servieren ☕";
-          actionBtn.style.display = "inline-block";
-        }
-      }, 140); // ca. 7 Sekunden Zubereitungszeit
+      document.getElementById('minigame-panel').style.display = "block";
+      startMinigameLoop();
     }
 
-    // SZENE 4: Finale & Mission Passed
+    function startMinigameLoop() {
+      mgRunning = true;
+      mgPos = 5;
+      mgDir = 1;
+      document.getElementById('mg-feedback').innerText = "Warte auf den Sweetspot...";
+      document.getElementById('mg-feedback').style.color = "var(--vice-cyan)";
+      const btn = document.getElementById('mg-btn');
+      btn.innerText = "⚡ BEZUG STOPPEN!";
+      btn.style.display = "inline-block";
+
+      const needle = document.getElementById('mg-needle');
+      const speed = 1.65; // angenehme Geschwindigkeit auf dem Handy
+
+      function step() {
+        if (!mgRunning) return;
+        mgPos += mgDir * speed;
+        if (mgPos >= 98) { mgPos = 98; mgDir = -1; }
+        if (mgPos <= 2) { mgPos = 2; mgDir = 1; }
+        needle.style.left = mgPos + "%";
+        mgRafId = requestAnimationFrame(step);
+      }
+      cancelAnimationFrame(mgRafId);
+      mgRafId = requestAnimationFrame(step);
+    }
+
+    function handleMinigameTap() {
+      const feedbackEl = document.getElementById('mg-feedback');
+      const mgBtn = document.getElementById('mg-btn');
+
+      if (!mgRunning) {
+        // Neustart nach Fehlversuch
+        playClick();
+        startMinigameLoop();
+        return;
+      }
+
+      mgRunning = false;
+      cancelAnimationFrame(mgRafId);
+
+      if (mgPos >= 41 && mgPos <= 59) {
+        // Perfekter Treffer!
+        playSuccess();
+        baristaRating = "🏆 Perfekte 9 Bar (+50 Barista-XP)";
+        feedbackEl.innerText = "🔥 PERFEKTE 9 BAR! Traumhafte Crema!";
+        feedbackEl.style.color = "var(--vice-gold)";
+        mgBtn.style.display = "none";
+        actionBtn.innerText = "Kaffee servieren ☕";
+        actionBtn.style.display = "inline-block";
+      } else if (mgPos >= 28 && mgPos <= 72) {
+        // Solide
+        playSelect();
+        baristaRating = "👌 Solide Extraktion (+25 XP)";
+        feedbackEl.innerText = "👌 Gute Extraktion – kann sich sehen lassen!";
+        feedbackEl.style.color = "var(--vice-cyan)";
+        mgBtn.innerText = "Nochmal perfektionieren ↻";
+        actionBtn.innerText = "Kaffee servieren ☕";
+        actionBtn.style.display = "inline-block";
+      } else {
+        // Daneben
+        playError();
+        mgMisses++;
+        baristaRating = "😅 Wilder Espresso-Bezug";
+        feedbackEl.innerText = mgPos < 28
+          ? "😅 Zu wenig Druck – wässrige Plörre! Nochmal!"
+          : "🔥 Zu viel Druck – fast verbrannt! Nochmal!";
+        feedbackEl.style.color = "var(--vice-pink)";
+        mgBtn.innerText = "Nochmal versuchen ↻";
+
+        // Nach 2 Fehlversuchen trotzdem Weiter-Option anbieten
+        if (mgMisses >= 2) {
+          actionBtn.innerText = "Trotzdem servieren ☕";
+          actionBtn.style.display = "inline-block";
+        }
+      }
+    }
+
+    // SZENE 4: Finale
     function loadScene4() {
       currentScene = 4;
+      document.getElementById('minigame-panel').style.display = "none";
       locationEl.innerText = "Münster • Feierabend";
       missionEl.innerText = "Mission abgeschlossen";
 
-      if (!musicEl.paused) musicEl.volume = 0.32;
+      if (!musicEl.paused) musicEl.volume = 0.30;
 
       videoEl.src = "assets/szene4_finale.mp4";
       videoEl.loop = false;
@@ -738,18 +1116,35 @@
       videoEl.volume = 1.0;
       videoEl.play();
 
-      document.getElementById('final-coffee-name').innerText = chosenCoffee.name;
-      document.getElementById('mission-passed').style.display = "block";
+      playMissionPassed();
 
+      document.getElementById('final-coffee-name').innerText = chosenCoffee.name;
+      document.getElementById('final-extras').innerText =
+        selectedExtras.length > 0 ? "Extras: " + selectedExtras.join(", ") : "Pur & klassisch (ohne Extras)";
+      document.getElementById('final-rating').innerText = baristaRating;
+
+      document.getElementById('mission-passed').style.display = "block";
       speakerEl.innerText = "Maria";
       subtitleEl.innerText = "„Mmmh, genau darauf hatte ich jetzt Lust. Danke dir!“";
 
+      whatsappBtn.style.display = "inline-block";
       actionBtn.innerText = "Nochmal spielen ↻";
       actionBtn.style.display = "inline-block";
     }
 
-    // Haupt-Button Ablaufsteuerung
+    function sendWhatsAppOrder() {
+      playClick();
+      const extrasText = selectedExtras.length > 0 ? selectedExtras.join(", ") : "keine Extras";
+      const msg = `🚨 COFFEE RUN ORDER (Mission Passed!)\n\n☕ Sorte: ${chosenCoffee.name}\n✨ Extras: ${extrasText}\n🎯 Ergebnis: ${baristaRating}\n\nBitte einmal frisch an die Couch liefern, Barista Jens! 🌴`;
+      const encoded = encodeURIComponent(msg);
+      const url = JENS_WHATSAPP_NUMBER
+        ? `https://wa.me/${JENS_WHATSAPP_NUMBER}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+      window.open(url, '_blank');
+    }
+
     function nextStep() {
+      playClick();
       if (currentScene === 1) {
         if (scene1Step === 0) {
           scene1Step = 1;
@@ -763,6 +1158,7 @@
         loadScene4();
       } else if (currentScene === 4) {
         document.getElementById('mission-passed').style.display = "none";
+        whatsappBtn.style.display = "none";
         loadScene1();
       }
     }
