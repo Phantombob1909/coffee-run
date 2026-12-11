@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vice City Coffee Run – Don Juan Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,400;0,600;0,800;1,700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --vice-pink: #ff2a85;
+      --vice-orange: #ff8c42;
+      --vice-gold: #ffd166;
+      --vice-cyan: #00f5d4;
+      --vice-dark: #0d0614;
+      --hud-bg: rgba(13, 6, 20, 0.86);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      background-color: var(--vice-dark);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Haupt-Container */
+    #game-container {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Hintergrund-Video */
+    #bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    /* Vignette & Vice City Farb-Overlay */
+    .vice-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(13, 6, 20, 0.55) 0%,
+        rgba(255, 42, 133, 0.08) 45%,
+        rgba(13, 6, 20, 0.9) 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Top HUD Bar */
+    .top-hud {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 16px 18px;
+    }
+
+    .location-badge {
+      background: rgba(13, 6, 20, 0.78);
+      border-left: 4px solid var(--vice-pink);
+      padding: 8px 14px;
+      border-radius: 0 8px 8px 0;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .location-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--vice-gold), var(--vice-orange), var(--vice-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .location-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #e0d6eb;
+      letter-spacing: 0.5px;
+    }
+
+    .audio-btn {
+      background: rgba(13, 6, 20, 0.8);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      color: var(--vice-gold);
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Start Screen Overlay */
+    #start-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: radial-gradient(circle at center, rgba(43, 12, 56, 0.88), rgba(13, 6, 20, 0.97));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .gta-logo-sub {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      color: var(--vice-cyan);
+      text-shadow: 0 0 15px rgba(0, 245, 212, 0.6);
+      transform: rotate(-4deg);
+      margin-bottom: -10px;
+    }
+
+    .gta-logo-main {
+      font-family: 'Anton', sans-serif;
+      font-size: 3.3rem;
+      line-height: 1;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff 10%, var(--vice-gold) 50%, var(--vice-pink) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.8));
+      margin-bottom: 12px;
+    }
+
+    .start-desc {
+      max-width: 340px;
+      font-size: 0.95rem;
+      color: #dcd0e8;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    /* Buttons */
+    .vice-btn {
+      background: linear-gradient(135deg, var(--vice-pink), var(--vice-orange));
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 25px rgba(255, 42, 133, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .vice-btn:active {
+      transform: scale(0.96);
+    }
+
+    .vice-btn.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: none;
+      font-size: 1rem;
+      padding: 11px 20px;
+    }
+
+    /* Hotspots für Szene 2 (Plantage) */
+    #hotspots-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: none;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .hotspot-ring {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 42, 133, 0.35);
+      border: 3px solid var(--vice-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 0 20px var(--vice-pink);
+      animation: pulse 1.8s infinite;
+    }
+
+    .hotspot-label {
+      margin-top: 6px;
+      background: rgba(13, 6, 20, 0.88);
+      border: 1px solid var(--vice-gold);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.7); }
+      70% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(255, 209, 102, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 209, 102, 0); }
+    }
+
+    /* Kaffee Detail-Karte (Modal in Szene 2) */
+    #coffee-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: rgba(13, 6, 20, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(160deg, #1d0c2e 0%, #11071c 100%);
+      border: 2px solid var(--vice-pink);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--vice-cyan);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.9rem;
+      letter-spacing: 1px;
+      color: var(--vice-gold);
+      margin-bottom: 10px;
+    }
+
+    .modal-desc {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #e6dcf0;
+      margin-bottom: 16px;
+    }
+
+    .stats-grid {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .stat-bar {
+      width: 55%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--vice-orange), var(--vice-gold));
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    /* Bottom GTA Untertitel & Dialog-Box */
+    .bottom-hud {
+      position: relative;
+      z-index: 10;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .subtitle-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--hud-bg);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 3px solid var(--vice-gold);
+      border-radius: 10px;
+      padding: 14px 18px;
+      backdrop-filter: blur(8px);
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .speaker-name {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--vice-gold);
+      margin-bottom: 4px;
+    }
+
+    .subtitle-text {
+      font-size: 1rem;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Fortschrittsbalken für Szene 3 */
+    .brew-progress-wrap {
+      width: 100%;
+      max-width: 340px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brew-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--vice-gold);
+    }
+
+    .brew-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--vice-pink), var(--vice-gold));
+      transition: width 0.2s linear;
+    }
+
+    /* Mission Passed Overlay (Szene 4) */
+    #mission-passed {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      text-align: center;
+      width: 92%;
+      max-width: 440px;
+      display: none;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translate(-50%, -20px) scale(0.85); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    .passed-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 3.1rem;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--vice-gold);
+      text-shadow: 0 4px 0 #000, 0 0 25px rgba(255, 209, 102, 0.8);
+    }
+
+    .passed-sub {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      color: var(--vice-cyan);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      margin-top: 2px;
+    }
+
+    .order-receipt {
+      margin-top: 14px;
+      background: rgba(13, 6, 20, 0.88);
+      border: 1px solid var(--vice-cyan);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: inline-block;
+      backdrop-filter: blur(6px);
+    }
+
+    .order-receipt span {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #bbb;
+    }
+
+    .order-receipt strong {
+      font-size: 1.1rem;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="game-container">
+    <!-- Hintergrund-Video für alle 4 Szenen -->
+    <video id="bg-video" playsinline webkit-playsinline></video>
+    <div class="vice-overlay"></div>
+
+    <!-- Hintergrundmusik (Lyria 3 Track) -->
+    <audio id="bg-music" src="assets/soundtrack.mp3" loop></audio>
+
+    <!-- Startbildschirm (nötig, damit Browser Video & Ton mit Sound erlauben) -->
+    <div id="start-screen">
+      <div class="gta-logo-sub">Pura Vida Edition</div>
+      <div class="gta-logo-main">COSTA RICA<br>COFFEE RUN</div>
+      <p class="start-desc">
+        Eine interaktive Kaffeereise von Münster direkt nach La Fortuna. Ton an &amp; los geht's!
+      </p>
+      <button class="vice-btn" onclick="startGame()">Mission starten ▶</button>
+    </div>
+
+    <!-- Top HUD -->
+    <div class="top-hud">
+      <div class="location-badge">
+        <div class="location-title" id="hud-location">Münster • Wohnzimmer</div>
+        <div class="location-sub" id="hud-mission">Akt 1: Das Verlangen</div>
+      </div>
+      <button class="audio-btn" id="music-toggle" onclick="toggleMusic()">🎵 Musik: AN</button>
+    </div>
+
+    <!-- Interaktive Hotspots für Szene 2 (Don Juan Plantage) -->
+    <div id="hotspots-layer">
+      <!-- Spot 1: Links -->
+      <div class="hotspot" style="top: 46%; left: 22%;" onclick="openCoffeeModal(0)">
+        <div class="hotspot-ring">⚡</div>
+        <div class="hotspot-label">The Arenal Kick</div>
+      </div>
+      <!-- Spot 2: Mitte -->
+      <div class="hotspot" style="top: 38%; left: 53%;" onclick="openCoffeeModal(1)">
+        <div class="hotspot-ring">☕</div>
+        <div class="hotspot-label">Pura Vida Velvet</div>
+      </div>
+      <!-- Spot 3: Rechts -->
+      <div class="hotspot" style="top: 52%; left: 79%;" onclick="openCoffeeModal(2)">
+        <div class="hotspot-ring">🌴</div>
+        <div class="hotspot-label">Vice Sunset Chill</div>
+      </div>
+    </div>
+
+    <!-- Detail-Karte für ausgewählte Kaffeesorte -->
+    <div id="coffee-modal">
+      <div class="modal-card">
+        <div class="modal-tag" id="m-tag">Don Juan Reserve • La Fortuna</div>
+        <div class="modal-title" id="m-title">Pura Vida Velvet</div>
+        <p class="modal-desc" id="m-desc"></p>
+        <div class="stats-grid">
+          <div class="stat-row">
+            <span>Koffein-Kick</span>
+            <div class="stat-bar"><div class="stat-fill" id="stat-caffeine" style="width: 70%;"></div></div>
+          </div>
+          <div class="stat-row">
+            <span>Cremigkeit</span>
+            <div class="stat-bar"><div class="stat-fill" id="stat-cream" style="width: 95%;"></div></div>
+          </div>
+          <div class="stat-row">
+            <span>Urlaubs-Vibe</span>
+            <div class="stat-bar"><div class="stat-fill" id="stat-vibe" style="width: 100%;"></div></div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="vice-btn secondary" onclick="closeCoffeeModal()">← Zurück</button>
+          <button class="vice-btn" onclick="selectCoffee()">Auswählen ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission Passed Banner (Szene 4) -->
+    <div id="mission-passed">
+      <div class="passed-title">MISSION PASSED!</div>
+      <div class="passed-sub">+100% Pura Vida</div>
+      <div class="order-receipt">
+        <span>Deine Bestellung für Barista Jens:</span>
+        <strong id="final-coffee-name">Pura Vida Velvet</strong>
+      </div>
+    </div>
+
+    <!-- Bottom Dialog & Steuerung -->
+    <div class="bottom-hud">
+      <div class="brew-progress-wrap" id="brew-progress">
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--vice-gold); text-transform: uppercase;">
+          Zubereitung läuft...
+        </div>
+        <div class="brew-bar-bg">
+          <div class="brew-bar-fill" id="brew-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="subtitle-box" id="subtitle-box">
+        <div class="speaker-name" id="speaker-name">Maria</div>
+        <div class="subtitle-text" id="subtitle-text">„Hey Jens, ich hätte voll Lust auf einen richtig guten Kaffee oder sowas.“</div>
+      </div>
+
+      <button class="vice-btn" id="action-btn" onclick="nextStep()">Antworten →</button>
+    </div>
+  </div>
+
+  <script>
+    // Die 3 Kaffeesorten auf der Don Juan Plantage
+    const coffees = [
+      {
+        name: "The Arenal Kick (Espresso / Americano)",
+        tag: "Vulkan-Röstung • 100% Arabica",
+        desc: "Kräftig, schokoladig und mit ordentlich Power – genau richtig, wenn du sofort wach werden willst. Direkt am Fuße des Vulkans Arenal inspiriert.",
+        caffeine: "95%",
+        cream: "40%",
+        vibe: "90%"
+      },
+      {
+        name: "Pura Vida Velvet (Cappuccino / Flat White)",
+        tag: "Don Juan Signature • Unser Favorit",
+        desc: "Samtiger, feinporiger Milchschaum trifft auf nussig-karamellige Espresso-Noten. Schmeckt genau wie ein entspannter Nachmittag auf der Plantage.",
+        caffeine: "75%",
+        cream: "95%",
+        vibe: "100%"
+      },
+      {
+        name: "Vice Sunset Chill (Decaf / Iced Latte)",
+        tag: "Evening Special • Ohne Herzrasen",
+        desc: "Volles, aromatisches Kaffeearoma ohne Koffein – perfekt zum Entspannen auf der Couch, während die Sonne über Leonida untergeht.",
+        caffeine: "15%",
+        cream: "90%",
+        vibe: "100%"
+      }
+    ];
+
+    let currentScene = 0;
+    let scene1Step = 0;
+    let activeCoffeeIndex = 1;
+    let chosenCoffee = coffees[1];
+    let musicPlaying = false;
+
+    const videoEl = document.getElementById('bg-video');
+    const musicEl = document.getElementById('bg-music');
+    const actionBtn = document.getElementById('action-btn');
+    const speakerEl = document.getElementById('speaker-name');
+    const subtitleEl = document.getElementById('subtitle-text');
+    const locationEl = document.getElementById('hud-location');
+    const missionEl = document.getElementById('hud-mission');
+
+    function startGame() {
+      document.getElementById('start-screen').style.display = 'none';
+      musicEl.volume = 0.28;
+      musicEl.play().then(() => {
+        musicPlaying = true;
+      }).catch(() => {
+        musicPlaying = false;
+        document.getElementById('music-toggle').innerText = "🔇 Musik: AUS";
+      });
+      loadScene1();
+    }
+
+    function toggleMusic() {
+      const btn = document.getElementById('music-toggle');
+      if (musicEl.paused) {
+        musicEl.play();
+        btn.innerText = "🎵 Musik: AN";
+      } else {
+        musicEl.pause();
+        btn.innerText = "🔇 Musik: AUS";
+      }
+    }
+
+    // SZENE 1: Wohnzimmer Couch
+    function loadScene1() {
+      currentScene = 1;
+      scene1Step = 0;
+      locationEl.innerText = "Münster • Wohnzimmer";
+      missionEl.innerText = "Akt 1: Das Verlangen";
+
+      videoEl.src = "assets/szene1_couch.mp4";
+      videoEl.loop = false;
+      videoEl.muted = false;
+      videoEl.play();
+
+      speakerEl.innerText = "Maria";
+      subtitleEl.innerText = "„Hey Jens, ich hätte voll Lust auf einen richtig guten Kaffee oder sowas.“";
+      actionBtn.innerText = "Antworten →";
+      actionBtn.style.display = "inline-block";
+    }
+
+    // SZENE 2: Don Juan Plantage
+    function loadScene2() {
+      currentScene = 2;
+      locationEl.innerText = "Costa Rica • Don Juan Tour";
+      missionEl.innerText = "Akt 2: Wähle deine Sorte";
+
+      videoEl.src = "assets/szene2_plantage.mp4";
+      videoEl.loop = true;
+      videoEl.muted = false;
+      videoEl.volume = 0.45;
+      videoEl.play();
+
+      // Musik etwas lauter für das Auswahl-Flair
+      if (!musicEl.paused) musicEl.volume = 0.38;
+
+      document.getElementById('hotspots-layer').style.display = "block";
+      speakerEl.innerText = "Tour-Guide Jens";
+      subtitleEl.innerText = "Tippe auf einen der leuchtenden Marker auf der Plantage, um die Röstungen zu checken!";
+      actionBtn.style.display = "none";
+    }
+
+    function openCoffeeModal(index) {
+      activeCoffeeIndex = index;
+      const c = coffees[index];
+      document.getElementById('m-tag').innerText = c.tag;
+      document.getElementById('m-title').innerText = c.name;
+      document.getElementById('m-desc').innerText = c.desc;
+      document.getElementById('stat-caffeine').style.width = c.caffeine;
+      document.getElementById('stat-cream').style.width = c.cream;
+      document.getElementById('stat-vibe').style.width = c.vibe;
+      document.getElementById('coffee-modal').style.display = "flex";
+    }
+
+    function closeCoffeeModal() {
+      document.getElementById('coffee-modal').style.display = "none";
+    }
+
+    function selectCoffee() {
+      chosenCoffee = coffees[activeCoffeeIndex];
+      closeCoffeeModal();
+      document.getElementById('hotspots-layer').style.display = "none";
+      loadScene3();
+    }
+
+    // SZENE 3: Kaffeemaschine Zubereitung
+    function loadScene3() {
+      currentScene = 3;
+      locationEl.innerText = "Home Barista Lab";
+      missionEl.innerText = "Akt 3: Extraktion läuft";
+
+      // Musik kurz leiser drehen, damit man die Maschine gut hört
+      if (!musicEl.paused) musicEl.volume = 0.12;
+
+      videoEl.src = "assets/szene3_maschine.mp4";
+      videoEl.loop = true;
+      videoEl.muted = false;
+      videoEl.volume = 1.0;
+      videoEl.play();
+
+      speakerEl.innerText = "Barista-Status";
+      subtitleEl.innerText = `Frische Zubereitung: ${chosenCoffee.name} wird gerade gezogen...`;
+
+      const progressWrap = document.getElementById('brew-progress');
+      const progressFill = document.getElementById('brew-bar-fill');
+      progressWrap.style.display = "flex";
+      progressFill.style.width = "0%";
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 2;
+        progressFill.style.width = progress + "%";
+        if (progress >= 100) {
+          clearInterval(interval);
+          progressWrap.style.display = "none";
+          actionBtn.innerText = "Kaffee servieren ☕";
+          actionBtn.style.display = "inline-block";
+        }
+      }, 140); // ca. 7 Sekunden Zubereitungszeit
+    }
+
+    // SZENE 4: Finale & Mission Passed
+    function loadScene4() {
+      currentScene = 4;
+      locationEl.innerText = "Münster • Feierabend";
+      missionEl.innerText = "Mission abgeschlossen";
+
+      if (!musicEl.paused) musicEl.volume = 0.32;
+
+      videoEl.src = "assets/szene4_finale.mp4";
+      videoEl.loop = false;
+      videoEl.muted = false;
+      videoEl.volume = 1.0;
+      videoEl.play();
+
+      document.getElementById('final-coffee-name').innerText = chosenCoffee.name;
+      document.getElementById('mission-passed').style.display = "block";
+
+      speakerEl.innerText = "Maria";
+      subtitleEl.innerText = "„Mmmh, genau darauf hatte ich jetzt Lust. Danke dir!“";
+
+      actionBtn.innerText = "Nochmal spielen ↻";
+      actionBtn.style.display = "inline-block";
+    }
+
+    // Haupt-Button Ablaufsteuerung
+    function nextStep() {
+      if (currentScene === 1) {
+        if (scene1Step === 0) {
+          scene1Step = 1;
+          speakerEl.innerText = "Jens";
+          subtitleEl.innerText = "„Kein Problem! Komm mit, wir beamen uns kurz zurück nach Costa Rica zur Don Juan Plantage und suchen uns vor Ort den perfekten Kaffee aus.“";
+          actionBtn.innerText = "Ab nach Costa Rica ✈️";
+        } else {
+          loadScene2();
+        }
+      } else if (currentScene === 3) {
+        loadScene4();
+      } else if (currentScene === 4) {
+        document.getElementById('mission-passed').style.display = "none";
+        loadScene1();
+      }
+    }
+  </script>
+</body>
+</html>
